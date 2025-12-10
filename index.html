@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Credvix - Gestão de Campanhas Favo de Mel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --cor-laranja: #f97316;
+      --cor-laranja-escuro: #ea580c;
+      --cor-roxo: #7c3aed;
+      --cor-roxo-escuro: #5b21b6;
+      --cor-fundo: #0f172a;
+      --cor-card: #020617;
+      --cor-card-alt: #0b1220;
+      --cor-borda: #1e293b;
+      --cor-texto: #e5e7eb;
+      --cor-texto-suave: #9ca3af;
+      --cor-verde: #22c55e;
+      --cor-vermelho: #ef4444;
+      --cor-amarelo: #eab308;
+      --shadow-md: 0 10px 25px rgba(0, 0, 0, 0.35);
+      --radius-lg: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1f2933 0, #020617 55%, #000 100%);
+      color: var(--cor-texto);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* HEADER / NAV */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(90deg, rgba(15,23,42,0.98), rgba(15,23,42,0.92));
+      border-bottom: 1px solid rgba(148,163,184,0.25);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.8rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-area img {
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, #facc15, #f97316);
+      padding: 4px;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.45);
+    }
+
+    .logo-text-main {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .logo-text-sub {
+      font-size: 0.8rem;
+      color: var(--cor-texto-suave);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: flex-end;
+    }
+
+    nav a {
+      font-size: 0.82rem;
+      text-decoration: none;
+      color: #cbd5f5;
+      padding: 0.5rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    nav a:hover {
+      border-color: rgba(248, 250, 252, 0.6);
+      background: radial-gradient(circle at top, rgba(248,250,252,0.12), transparent 60%);
+    }
+
+    nav a.btn-cta {
+      background: linear-gradient(135deg, var(--cor-laranja), var(--cor-roxo));
+      border: none;
+      color: #0b1120;
+      font-weight: 700;
+      box-shadow: 0 12px 25px rgba(249,115,22,0.45);
+    }
+
+    nav a.btn-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 35px rgba(180,83,9,0.55);
+    }
+
+    /* LAYOUT PRINCIPAL */
+
+    main {
+      max-width: 1200px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1.25rem 3rem;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #9ca3ff;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-subtitle {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, rgba(249,115,22,0.12), transparent 55%),
+                  radial-gradient(circle at bottom right, rgba(124,58,237,0.16), transparent 55%),
+                  var(--cor-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--cor-borda);
+      padding: 1.2rem 1.4rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border: 1px solid rgba(148,163,184,0.5);
+      color: #e5e7eb;
+    }
+
+    .pill.green {
+      border-color: rgba(34,197,94,0.7);
+      color: #bbf7d0;
+    }
+
+    .pill.red {
+      border-color: rgba(239,68,68,0.7);
+      color: #fecaca;
+    }
+
+    .pill.orange {
+      border-color: rgba(249,115,22,0.7);
+      color: #fed7aa;
+    }
+
+    .kpi-value {
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .kpi-label {
+      font-size: 0.85rem;
+      color: var(--cor-texto-suave);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.5);
+      margin-right: 0.3rem;
+      margin-bottom: 0.25rem;
+    }
+
+    p, li {
+      font-size: 0.9rem;
+    }
+
+    ul {
+      padding-left: 1.2rem;
+      margin-top: 0.4rem;
+    }
+
+    ul li + li {
+      margin-top: 0.18rem;
+    }
+
+    /* TABELAS */
+
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--cor-borda);
+      background: var(--cor-card-alt);
+      box-shadow: var(--shadow-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      min-width: 700px;
+    }
+
+    thead {
+      background: linear-gradient(90deg, var(--cor-laranja-escuro), var(--cor-roxo-escuro));
+    }
+
+    th, td {
+      padding: 0.55rem 0.7rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(30,64,175,0.55);
+    }
+
+    th {
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    tbody tr:nth-child(even) {
+      background: rgba(15,23,42,0.9);
+    }
+
+    tbody tr:hover {
+      background: rgba(30,64,175,0.4);
+    }
+
+    /* FORMULÁRIOS / CONTROLES */
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .form-field {
+      flex: 1 1 140px;
+      min-width: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--cor-texto-suave);
+      margin-bottom: 0.2rem;
+    }
+
+    select, input[type="number"], input[type="text"] {
+      width: 100%;
+      padding: 0.5rem 0.6rem;
+      border-radius: 10px;
+      border: 1px solid rgba(148,163,184,0.6);
+      background: rgba(15,23,42,0.9);
+      color: var(--cor-texto);
+      font-size: 0.86rem;
+      outline: none;
+      transition: border 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    select:focus, input:focus {
+      border-color: var(--cor-laranja);
+      box-shadow: 0 0 0 1px rgba(249,115,22,0.6);
+      background: rgba(15,23,42,0.98);
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 0.5rem 1.1rem;
+      border: none;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, var(--cor-laranja), var(--cor-roxo));
+      color: #0b1120;
+      box-shadow: 0 10px 25px rgba(249,115,22,0.45);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+      box-shadow: 0 16px 30px rgba(180,83,9,0.55);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #e5e7eb;
+      border: 1px solid rgba(148,163,184,0.8);
+      box-shadow: none;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+
+    .status.ok {
+      background: rgba(22,163,74,0.15);
+      border: 1px solid rgba(34,197,94,0.7);
+      color: #bbf7d0;
+    }
+
+    .status.partial {
+      background: rgba(234,179,8,0.08);
+      border: 1px solid rgba(234,179,8,0.7);
+      color: #fef9c3;
+    }
+
+    .status.bad {
+      background: rgba(239,68,68,0.08);
+      border: 1px solid rgba(239,68,68,0.7);
+      color: #fee2e2;
+    }
+
+    .status-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.4rem;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.5rem;
+    }
+
+    .chip {
+      border-radius: 999px;
+      border: 1px dashed rgba(148,163,184,0.7);
+      padding: 0.22rem 0.6rem;
+      font-size: 0.75rem;
+      color: var(--cor-texto-suave);
+    }
+
+    .checkbox-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.9rem;
+      margin-top: 0.4rem;
+    }
+
+    .checkbox-row label {
+      display: flex;
+      align-items: center;
+      gap: 0.28rem;
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 0.78rem;
+      color: var(--cor-texto-suave);
+    }
+
+    .checkbox-row input {
+      width: auto;
+      accent-color: var(--cor-laranja);
+    }
+
+    footer {
+      border-top: 1px solid rgba(51,65,85,0.8);
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      color: var(--cor-texto-suave);
+      font-size: 0.8rem;
+      background: radial-gradient(circle at top, rgba(15,23,42,0.9), #020617);
+    }
+
+    .highlight {
+      color: #facc15;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="logo-area">
+      <!-- Troque o src abaixo pelo caminho do arquivo real da logo Credvix -->
+      <img src="logo-credvix.png" alt="Logo Credvix" />
+      <div>
+        <div class="logo-text-main">Credvix</div>
+        <div class="logo-text-sub">Gestão de Campanhas • Favo de Mel</div>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#overview">Início</a>
+      <a href="#regras">Regras</a>
+      <a href="#elegibilidade">Elegibilidade</a>
+      <a href="#metas-lojas">Metas Lojas</a>
+      <a href="#metas-regionais">Metas Regionais</a>
+      <a href="#simulador">Simulador</a>
+      <a href="#bluebenefits" class="btn-cta">BlueBenefits</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- OVERVIEW -->
+  <section id="overview">
+    <p class="section-title">Visão geral</p>
+    <h1 class="section-subtitle">Sistema de Gestão de Campanhas Favo de Mel</h1>
+
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="kpi-label">Objetivo principal</div>
+            <div class="kpi-value">Premiação justa e inteligente</div>
+          </div>
+          <span class="pill orange">Campanha Favo de Mel</span>
+        </div>
+        <p>
+          Plataforma para acompanhar diariamente a produção de cada loja,
+          consultor, supervisor, coordenador e gerente, aplicando automaticamente
+          as regras de <strong>elegibilidade</strong>, <strong>inelegibilidade</strong> e
+          <strong>premiação</strong>.
+        </p>
+        <div class="chips">
+          <span class="chip">Indicadores por produto</span>
+          <span class="chip">Visão loja / regional</span>
+          <span class="chip">Gestão de bônus</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="kpi-label">Produtos controlados</div>
+            <div class="kpi-value">CNC, Consignado, FGTS, Cartões…</div>
+          </div>
+          <span class="pill">Regras oficiais</span>
+        </div>
+        <p>
+          Gestão integrada de <strong>CNC</strong>, <strong>Crédito Consignado</strong>, 
+          <strong>CLT + FGTS</strong>, <strong>Cartões (adesão / saque / ativação)</strong>,
+          <strong>CP Crédito Para Todos</strong>, <strong>Seguro Vida Familiar</strong> e
+          <strong>BMG Med</strong>.
+        </p>
+        <div class="chips">
+          <span class="chip">Faixas mínimas</span>
+          <span class="chip">% de premiação</span>
+          <span class="chip">Metas por loja</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="kpi-label">Profissionais</div>
+            <div class="kpi-value">Consultores ao Board</div>
+          </div>
+          <span class="pill green">On / Off elegível</span>
+        </div>
+        <p>
+          Regras específicas para <strong>Consultores</strong>, <strong>Supervisores</strong>,
+          <strong>Coordenadores</strong>, <strong>Time BKO</strong> e
+          <strong>Gerentes Comerciais</strong>, com multiplicadores e critérios próprios.
+        </p>
+        <div class="chips">
+          <span class="chip">Mínimo 10 dias no mês</span>
+          <span class="chip">Metas 90% / 100%</span>
+          <span class="chip">Multiplicador de equipe</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGRAS -->
+  <section id="regras">
+    <p class="section-title">Regras oficiais</p>
+    <h2 class="section-subtitle">Critérios da campanha por nível</h2>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-header">
+          <h3>Consultores & Supervisores</h3>
+          <span class="pill green">Premiação variável</span>
+        </div>
+        <ul>
+          <li>Atingiu a faixa mínima do produto → recebe % de premiação.</li>
+          <li>Se a <strong>loja</strong> atingir a meta do CNC + meta do produto, a premiação do consultor é <strong>dobrada</strong>.</li>
+          <li>Se a loja bater metas de <strong>CNC, Cartões, BMG Card, FGTS e Consignado</strong>, o consultor recebe <strong>+15% de bônus</strong> na soma de suas premiações.</li>
+          <li>Supervisor recebe um <strong>multiplicador</strong> sobre o total de premiações da equipe.</li>
+          <li>Adesão e ativação de cartões devem acontecer dentro do mês para contar na campanha.</li>
+        </ul>
+        <div class="status-legend">
+          <span class="status ok">Meta + bônus liberado</span>
+          <span class="status partial">Meta atingida sem bônus total</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Coordenação & Gerência</h3>
+          <span class="pill">Metas por loja</span>
+        </div>
+        <p><strong>Tabelas de referência:</strong></p>
+        <ul>
+          <li>Coordenador de vendas: % sobre CNC, Consignado, FGTS-CLT, Cartões e CP Para Todos.</li>
+          <li>Elegibilidade: geralmente a partir de <strong>100% da meta por loja</strong> (ou 90% conforme tabela).</li>
+          <li>Coordenação BKO: % sobre consignado com entrega mínima de 90% da meta por loja.</li>
+          <li>Gerência Comercial: metas específicas de BMG Med, Adesão, Ativação e Empréstimo Cartão/Associação.</li>
+        </ul>
+        <div class="chips">
+          <span class="chip">Metas 90% / 100%</span>
+          <span class="chip">Visão por produto</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ELEGIBILIDADE / INELEGIBILIDADE -->
+  <section id="elegibilidade">
+    <p class="section-title">Critérios</p>
+    <h2 class="section-subtitle">Elegibilidade x Inelegibilidade</h2>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-header">
+          <h3>Quando o contrato é elegível?</h3>
+          <span class="pill green">Conta para meta e prêmio</span>
+        </div>
+        <ul>
+          <li>Produção <strong>líquida</strong> realizada dentro do período da campanha.</li>
+          <li>Adesão e ativação de cartões <strong>dentro do mesmo mês</strong>.</li>
+          <li>FGTS a partir de <strong>5 aniversários pagadores</strong> (BMG).</li>
+          <li>Contratos com <strong>seguro incluído</strong>, quando obrigatório.</li>
+          <li>Consultor / supervisor / coordenador com mínimo de <strong>10 dias trabalhados</strong> no mês.</li>
+        </ul>
+        <div class="chips">
+          <span class="chip">Produção líquida</span>
+          <span class="chip">Mesma competência</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Quando o contrato é inelegível?</h3>
+          <span class="pill red">Não conta para premiação</span>
+        </div>
+        <ul>
+          <li><strong>Tabela flex</strong> ou órgãos com tabela abaixo do padrão, sem autorização.</li>
+          <li>Contratos com status <strong>SRCC</strong> ou em lista <strong>"Não Perturbe"</strong>.</li>
+          <li>Contratos <strong>cancelados / estornados</strong> (devem abater produção).</li>
+          <li>FGTS com menos de 5 aniversários no banco BMG.</li>
+          <li>Contratos sem <strong>seguro obrigatório</strong> ou em que o cliente retira o seguro após pagamento.</li>
+          <li>Produtos classificados como <strong>Mais</strong> ou <strong>Multi</strong> (não entram em metas nem campanha).</li>
+        </ul>
+        <div class="status-legend">
+          <span class="status bad">Flag de inelegibilidade ativa</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METAS LOJAS -->
+  <section id="metas-lojas">
+    <p class="section-title">Metas</p>
+    <h2 class="section-subtitle">Metas financeiras por loja</h2>
+
+    <p style="font-size:0.88rem; color:var(--cor-texto-suave); margin-bottom:0.7rem;">
+      Abaixo uma estrutura para as metas por loja. Você pode alimentar os valores reais diretamente
+      na tabela ou futuramente integrar via banco de dados.
+    </p>
+
+    <div class="table-wrapper">
+      <table id="tabela-metas">
+        <thead>
+          <tr>
+            <th>Loja</th>
+            <th>CNC</th>
+            <th>Card</th>
+            <th>Card Benefício</th>
+            <th>FGTS</th>
+            <th>Consignado</th>
+            <th>BMG Med</th>
+            <th>Seg. Vida Familiar</th>
+            <th>Meta Multi Volume</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Alguns exemplos preenchidos. Você pode incluir todas as lojas. -->
+          <tr data-loja="Vila Velha">
+            <td>Vila Velha</td>
+            <td>144.423,00</td>
+            <td>15.242,00</td>
+            <td>11.200,00</td>
+            <td>16.800,00</td>
+            <td>149.500,00</td>
+            <td>10</td>
+            <td>6</td>
+            <td>337.165,00</td>
+          </tr>
+          <tr data-loja="Cariacica">
+            <td>Cariacica</td>
+            <td>144.423,00</td>
+            <td>16.458,00</td>
+            <td>18.200,00</td>
+            <td>17.196,00</td>
+            <td>149.500,00</td>
+            <td>10</td>
+            <td>6</td>
+            <td>345.777,00</td>
+          </tr>
+          <tr data-loja="Praia do Canto">
+            <td>Praia do Canto</td>
+            <td>65.161,00</td>
+            <td>8.392,00</td>
+            <td>8.100,00</td>
+            <td>12.000,00</td>
+            <td>115.000,00</td>
+            <td>10</td>
+            <td>6</td>
+            <td>208.653,00</td>
+          </tr>
+          <tr data-loja="Laranjeiras">
+            <td>Laranjeiras</td>
+            <td>143.630,00</td>
+            <td>10.100,00</td>
+            <td>11.000,00</td>
+            <td>16.800,00</td>
+            <td>149.500,00</td>
+            <td>10</td>
+            <td>6</td>
+            <td>331.030,00</td>
+          </tr>
+          <tr data-loja="Cachoeiro de Itapemirim">
+            <td>Cachoeiro de Itapemirim</td>
+            <td>131.000,00</td>
+            <td>10.100,00</td>
+            <td>22.510,00</td>
+            <td>22.510,00</td>
+            <td>149.500,00</td>
+            <td>10</td>
+            <td>6</td>
+            <td>335.620,00</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- METAS REGIONAIS -->
+  <section id="metas-regionais">
+    <p class="section-title">Metas</p>
+    <h2 class="section-subtitle">Metas por regional</h2>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-header">
+          <h3>Centro Oeste & Sul ES • Mariellen</h3>
+          <span class="pill">Visão regional</span>
+        </div>
+        <p style="font-size:0.9rem;">
+          Exemplo de meta consolidada regional:
+        </p>
+        <ul>
+          <li><span class="highlight">CNC:</span> 836.249,00</li>
+          <li><span class="highlight">Card:</span> 104.862,00</li>
+          <li><span class="highlight">Card Benefício:</span> 108.181,00</li>
+          <li><span class="highlight">FGTS:</span> 163.144,00</li>
+          <li><span class="highlight">Consignado:</span> 1.086.000,00</li>
+          <li><span class="highlight">Meta Multi Volume:</span> 2.298.468,00</li>
+        </ul>
+        <div class="chips">
+          <span class="chip">Consolidação de lojas</span>
+          <span class="chip">Gestão da regional</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Outras Regionais</h3>
+          <span class="pill">Bahia, Minas, Norte ES…</span>
+        </div>
+        <p style="font-size:0.9rem;">
+          O sistema pode consolidar automaticamente as metas e produção das regionais
+          <strong>Bahia & Minas</strong>, <strong>Norte ES</strong>, <strong>Grande Vitória</strong>, etc,
+          permitindo comparação e ranking entre elas.
+        </p>
+        <ul>
+          <li>Meta consolidada por produto.</li>
+          <li>Atingimento percentual da regional.</li>
+          <li>Ranking de lojas dentro de cada regional.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIMULADOR -->
+  <section id="simulador">
+    <p class="section-title">Simulador</p>
+    <h2 class="section-subtitle">Simulador de elegibilidade e premiação</h2>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-header">
+          <h3>Entrada de dados</h3>
+          <span class="pill">Exemplo front-end</span>
+        </div>
+
+        <form id="form-simulador">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="loja">Loja</label>
+              <select id="loja" required>
+                <option value="">Selecione…</option>
+                <option>Vila Velha</option>
+                <option>Cariacica</option>
+                <option>Praia do Canto</option>
+                <option>Laranjeiras</option>
+                <option>Cachoeiro de Itapemirim</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="produto">Produto</label>
+              <select id="produto" required>
+                <option value="">Selecione…</option>
+                <option value="CNC">CNC</option>
+                <option value="CARD">Card</option>
+                <option value="CARD_BENEFICIO">Card Benefício</option>
+                <option value="FGTS">FGTS</option>
+                <option value="CONSIGNADO">Consignado</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="producao">Produção realizada (R$)</label>
+              <input type="number" id="producao" min="0" step="0.01" placeholder="Ex: 50000" required />
+            </div>
+            <div class="form-field">
+              <label for="cargo">Cargo</label>
+              <select id="cargo">
+                <option value="CONSULTOR">Consultor</option>
+                <option value="SUPERVISOR">Supervisor</option>
+                <option value="COORDENADOR">Coordenador</option>
+                <option value="GERENTE">Gerente Comercial</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label>Condições especiais (flags de inelegibilidade)</label>
+              <div class="checkbox-row">
+                <label><input type="checkbox" id="flagFlex" /> Tabela flex sem autorização</label>
+                <label><input type="checkbox" id="flagSRCC" /> SRCC</label>
+                <label><input type="checkbox" id="flagNaoPerturbe" /> Não Perturbe</label>
+                <label><input type="checkbox" id="flagSemSeguro" /> Sem seguro obrigatório</label>
+                <label><input type="checkbox" id="flagCancelado" /> Cancelado / estornado</label>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn">
+            Calcular elegibilidade
+          </button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Resultado</h3>
+          <span class="pill">Simulação didática</span>
+        </div>
+
+        <p class="kpi-label">Status do contrato / profissional</p>
+        <div id="statusBox" style="margin:0.4rem 0 0.8rem;"></div>
+
+        <div class="grid">
+          <div>
+            <div class="kpi-label">Meta da loja (R$)</div>
+            <div class="kpi-value" id="metaLoja">–</div>
+          </div>
+          <div>
+            <div class="kpi-label">% de atingimento</div>
+            <div class="kpi-value" id="percentualAtingimento">–</div>
+          </div>
+          <div>
+            <div class="kpi-label">Premiação estimada (R$)</div>
+            <div class="kpi-value" id="premiacaoEstimativa">–</div>
+          </div>
+        </div>
+
+        <div style="margin-top:1rem;">
+          <p class="kpi-label">Legenda de status:</p>
+          <div class="status-legend">
+            <span class="status ok">≥ 100% meta • Elegível</span>
+            <span class="status partial">≥ 90% meta • Parcial</span>
+            <span class="status bad">&lt; 90% meta ou flag ativa • Inelegível</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLUEBENEFITS -->
+  <section id="bluebenefits">
+    <p class="section-title">Premiações</p>
+    <h2 class="section-subtitle">BlueBenefits & pagamento em pontos</h2>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-header">
+          <h3>Conta virtual BlueBenefits</h3>
+          <span class="pill orange">1 ponto = 1 real</span>
+        </div>
+        <p>
+          As premiações da campanha Favo de Mel podem ser creditadas em pontos na conta
+          virtual <strong>BlueBenefits</strong>, permitindo que o colaborador:
+        </p>
+        <ul>
+          <li>Pague boletos (exceto impostos como DARF, DAS, etc.).</li>
+          <li>Realize transferências para conta bancária própria.</li>
+          <li>Transfira para outra conta BlueBenefits.</li>
+        </ul>
+        <p style="margin-top:0.4rem; font-size:0.85rem; color:var(--cor-texto-suave);">
+          O sistema pode gerar o <strong>arquivo de remessa</strong> ou integração via API com
+          os valores finais de pontos por profissional, a partir da apuração das metas
+          e regras de elegibilidade.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Resumo do fechamento</h3>
+          <span class="pill">Visão para RH / Financeiro</span>
+        </div>
+        <ul>
+          <li>Total de pontos por profissional.</li>
+          <li>Total de pontos por loja e por regional.</li>
+          <li>Descontos por cancelamentos, SRCC, "Não Perturbe" e demais deflatores.</li>
+          <li>Relatório consolidador mensal para auditoria e diretoria.</li>
+        </ul>
+        <div class="chips">
+          <span class="chip">Exportação CSV / Excel</span>
+          <span class="chip">Integração folha</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Sistema de Gestão de Campanhas Favo de Mel • Credvix<br />
+  <span style="opacity:0.7;">Layout estático pronto para integração com backend e APIs internas.</span>
+</footer>
+
+<script>
+  // Metas simplificadas para o simulador (valores em número, NÃO formatados)
+  const metasPorLoja = {
+    "Vila Velha": {
+      CNC: 144423,
+      CARD: 15242,
+      CARD_BENEFICIO: 11200,
+      FGTS: 16800,
+      CONSIGNADO: 149500
+    },
+    "Cariacica": {
+      CNC: 144423,
+      CARD: 16458,
+      CARD_BENEFICIO: 18200,
+      FGTS: 17196,
+      CONSIGNADO: 149500
+    },
+    "Praia do Canto": {
+      CNC: 65161,
+      CARD: 8392,
+      CARD_BENEFICIO: 8100,
+      FGTS: 12000,
+      CONSIGNADO: 115000
+    },
+    "Laranjeiras": {
+      CNC: 143630,
+      CARD: 10100,
+      CARD_BENEFICIO: 11000,
+      FGTS: 16800,
+      CONSIGNADO: 149500
+    },
+    "Cachoeiro de Itapemirim": {
+      CNC: 131000,
+      CARD: 10100,
+      CARD_BENEFICIO: 22510,
+      FGTS: 22510,
+      CONSIGNADO: 149500
+    }
+  };
+
+  // Percentuais de premiação exemplificativos (podem ser ajustados conforme tabelas oficiais)
+  const percentuaisPremiacao = {
+    CONSULTOR: {
+      CNC: 0.0025,          // 0,25%
+      CONSIGNADO: 0.0025,
+      FGTS: 0.0025,
+      CARD: 0.0025,
+      CARD_BENEFICIO: 0.0025
+    },
+    SUPERVISOR: {
+      CNC: 0.002,           // 0,20%
+      CONSIGNADO: 0.0015,
+      FGTS: 0.001,
+      CARD: 0.001,
+      CARD_BENEFICIO: 0.001
+    },
+    COORDENADOR: {
+      CNC: 0.002,
+      CONSIGNADO: 0.0015,
+      FGTS: 0.0015,
+      CARD: 0.001,
+      CARD_BENEFICIO: 0.0015
+    },
+    GERENTE: {
+      CNC: 0.0015,
+      CONSIGNADO: 0.0015,
+      FGTS: 0.0015,
+      CARD: 0.0015,
+      CARD_BENEFICIO: 0.0015
+    }
+  };
+
+  function formatCurrency(value) {
+    if (value === null || value === undefined || isNaN(value)) return "–";
+    return value.toLocaleString("pt-BR", {
+      style: "currency",
+      currency: "BRL"
+    });
+  }
+
+  document.getElementById("form-simulador").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const loja = document.getElementById("loja").value;
+    const produto = document.getElementById("produto").value;
+    const cargo = document.getElementById("cargo").value;
+    const producao = parseFloat(document.getElementById("producao").value || "0");
+
+    const flagFlex = document.getElementById("flagFlex").checked;
+    const flagSRCC = document.getElementById("flagSRCC").checked;
+    const flagNaoPerturbe = document.getElementById("flagNaoPerturbe").checked;
+    const flagSemSeguro = document.getElementById("flagSemSeguro").checked;
+    const flagCancelado = document.getElementById("flagCancelado").checked;
+
+    const statusBox = document.getElementById("statusBox");
+    const metaLojaEl = document.getElementById("metaLoja");
+    const percEl = document.getElementById("percentualAtingimento");
+    const premEl = document.getElementById("premiacaoEstimativa");
+
+    if (!loja || !produto || !metasPorLoja[loja]) {
+      alert("Selecione uma loja válida e um produto.");
+      return;
+    }
+
+    const metaLoja = metasPorLoja[loja][produto];
+    metaLojaEl.textContent = formatCurrency(metaLoja);
+
+    if (!metaLoja || metaLoja <= 0) {
+      percEl.textContent = "–";
+      premEl.textContent = "–";
+      statusBox.innerHTML = '<span class="status bad">Meta não configurada para essa loja / produto.</span>';
+      return;
+    }
+
+    const percentual = (producao / metaLoja) * 100;
+    percEl.textContent = isFinite(percentual) ? percentual.toFixed(1) + "%" : "–";
+
+    // Verifica flags de inelegibilidade
+    const hasFlag = flagFlex || flagSRCC || flagNaoPerturbe || flagSemSeguro || flagCancelado;
+
+    let statusHtml = "";
+    let statusClass = "";
+    let textoStatus = "";
+
+    if (hasFlag) {
+      statusClass = "bad";
+      textoStatus = "Inelegível: contrato com flag de restrição (flex, SRCC, Não Perturbe, sem seguro ou cancelado).";
+    } else if (percentual >= 100) {
+      statusClass = "ok";
+      textoStatus = "Elegível: meta 100% ou mais atingida para este produto.";
+    } else if (percentual >= 90) {
+      statusClass = "partial";
+      textoStatus = "Parcialmente elegível: acima de 90% da meta (ver regras específicas para o cargo).";
+    } else {
+      statusClass = "bad";
+      textoStatus = "Inelegível: meta abaixo de 90% para este produto.";
+    }
+
+    statusHtml = '<span class="status ' + statusClass + '">' + textoStatus + "</span>";
+    statusBox.innerHTML = statusHtml;
+
+    // Premiação estimada simples (sem considerar bônus de loja / mix de produtos)
+    const tabelaCargo = percentuaisPremiacao[cargo] || percentuaisPremiacao["CONSULTOR"];
+    const percentualProduto = tabelaCargo[produto] || 0;
+    let premiacao = 0;
+
+    if (!hasFlag && percentual >= 90) {
+      premiacao = producao * percentualProduto;
+    }
+
+    premEl.textContent = formatCurrency(premiacao);
+  });
+</script>
+</body>
+</html>
